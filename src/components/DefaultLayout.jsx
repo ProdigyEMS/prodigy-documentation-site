@@ -42,40 +42,33 @@ const navigation = [
       { title: 'Who Can Do What', href: '/docs/pulse/roles' },
       { title: 'My Requirements (Providers)', href: '/docs/pulse/my-requirements' },
     ],
-  },
-  {
-    title: 'Pulse: Configure',
-    links: [
-      { title: 'Requirement Kinds', href: '/docs/pulse/requirement-kinds' },
-      { title: 'Create and Change Requirements', href: '/docs/pulse/requirements' },
-      { title: 'Continuous Series', href: '/docs/pulse/continuous-series' },
-      { title: 'Programs', href: '/docs/pulse/programs' },
-      { title: 'Groups and Suggested Members', href: '/docs/pulse/groups' },
-      { title: 'Employment Dates and People Who Left', href: '/docs/pulse/employment-dates' },
-      { title: 'Digest, Report and Reminders', href: '/docs/pulse/notifications' },
-    ],
-  },
-  {
-    title: 'Pulse: Monitor',
-    links: [
-      { title: 'Statuses', href: '/docs/pulse/statuses' },
-      { title: 'Overview', href: '/docs/pulse/overview' },
-      { title: 'Roster', href: '/docs/pulse/roster' },
-      { title: 'Work a Gap', href: '/docs/pulse/gaps' },
-      { title: 'Matrix', href: '/docs/pulse/matrix' },
-      { title: 'National Registry Verification', href: '/docs/pulse/national-registry' },
-      { title: 'OIG Exclusion Screening', href: '/docs/pulse/screening' },
-      { title: 'Exports and Audit Ready Export', href: '/docs/pulse/exports' },
-      { title: 'Pulse in the Public API', href: '/docs/pulse/api' },
-    ],
-  },
-  {
-    title: 'Single Sign-On',
-    links: [
-      { title: 'Google Workspace SAML', href: '/docs/google-workspace-saml-sso' },
-      { title: 'Okta SAML', href: '/docs/okta-saml-sso' },
-      { title: 'Microsoft Entra SAML', href: '/docs/microsoft-entra-saml-sso' },
-      { title: 'Other SAML 2.0 Providers', href: '/docs/saml-sso' }
+    groups: [
+      {
+        title: 'Configure',
+        links: [
+          { title: 'Requirement Kinds', href: '/docs/pulse/requirement-kinds' },
+          { title: 'Create and Change Requirements', href: '/docs/pulse/requirements' },
+          { title: 'Continuous Series', href: '/docs/pulse/continuous-series' },
+          { title: 'Programs', href: '/docs/pulse/programs' },
+          { title: 'Groups and Suggested Members', href: '/docs/pulse/groups' },
+          { title: 'Employment Dates and People Who Left', href: '/docs/pulse/employment-dates' },
+          { title: 'Digest, Report and Reminders', href: '/docs/pulse/notifications' },
+        ],
+      },
+      {
+        title: 'Monitor',
+        links: [
+          { title: 'Statuses', href: '/docs/pulse/statuses' },
+          { title: 'Overview', href: '/docs/pulse/overview' },
+          { title: 'Roster', href: '/docs/pulse/roster' },
+          { title: 'Work a Gap', href: '/docs/pulse/gaps' },
+          { title: 'Matrix', href: '/docs/pulse/matrix' },
+          { title: 'National Registry Verification', href: '/docs/pulse/national-registry' },
+          { title: 'OIG Exclusion Screening', href: '/docs/pulse/screening' },
+          { title: 'Exports and Audit Ready Export', href: '/docs/pulse/exports' },
+          { title: 'Pulse in the Public API', href: '/docs/pulse/api' },
+        ],
+      },
     ],
   },
   {
@@ -104,6 +97,15 @@ const navigation = [
     ],
   },
   {
+    title: 'Single Sign-On',
+    links: [
+      { title: 'Google Workspace SAML', href: '/docs/google-workspace-saml-sso' },
+      { title: 'Okta SAML', href: '/docs/okta-saml-sso' },
+      { title: 'Microsoft Entra SAML', href: '/docs/microsoft-entra-saml-sso' },
+      { title: 'Other SAML 2.0 Providers', href: '/docs/saml-sso' }
+    ],
+  },
+  {
     title: 'Technical Questions',
     links: [
       { title: 'Try This First', href: '/docs/try-this-first' },
@@ -116,6 +118,15 @@ const navigation = [
     ],
   },
 ]
+
+// A section's pages in reading order: its own links, then each group's links.
+// Groups are optional subsections rendered under their own subheading.
+function sectionLinks(section) {
+  return [
+    ...section.links,
+    ...(section.groups ?? []).flatMap((group) => group.links),
+  ]
+}
 
 function Header({ navigation }) {
   let [isScrolled, setIsScrolled] = useState(false)
@@ -205,13 +216,17 @@ function useTableOfContents(tableOfContents) {
 export default function DefaultLayout({ children, title, tableOfContents }) {
   let router = useRouter()
   let isHomePage = router.pathname === '/'
-  let allLinks = navigation.flatMap((section) => section.links)
+  let allLinks = navigation.flatMap(sectionLinks)
   let linkIndex = allLinks.findIndex((link) => link.href === router.pathname)
   let previousPage = allLinks[linkIndex - 1]
   let nextPage = allLinks[linkIndex + 1]
   let section = navigation.find((section) =>
-    section.links.find((link) => link.href === router.pathname)
+    sectionLinks(section).some((link) => link.href === router.pathname)
   )
+  let group = section?.groups?.find((group) =>
+    group.links.some((link) => link.href === router.pathname)
+  )
+  let sectionLabel = group ? `${section.title} · ${group.title}` : section?.title
   let currentSection = useTableOfContents(tableOfContents)
 
   function isActive(section) {
@@ -246,9 +261,9 @@ export default function DefaultLayout({ children, title, tableOfContents }) {
           <article>
             {(title || section) && (
               <header className="mb-9 space-y-1">
-                {section && (
+                {sectionLabel && (
                   <p className="font-display text-sm font-medium text-cyan-600">
-                    {section.title}
+                    {sectionLabel}
                   </p>
                 )}
                 {title && (
