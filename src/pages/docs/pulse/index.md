@@ -3,7 +3,7 @@ title: What Is Pulse
 description: Pulse tracks every provider in your organization against the certifications, classes, sign-offs and screening you require.
 ---
 
-Pulse is the compliance dashboard in Prodigy. You tell it what each provider must hold or complete, and it shows who is compliant, who is coming due, who is overdue and who has nothing on file. It also screens your roster against the OIG exclusion list and checks NREMT certifications with the National Registry. {% .lead %}
+Pulse is the credentialing and compliance management system for your organization. You set the certifications, classes and sign-offs each provider must hold or complete, and Pulse shows who is compliant, who is coming due, who is overdue and who has nothing on file. It also screens your roster against the OIG exclusion list and checks NREMT certifications with the National Registry. {% .lead %}
 
 {% callout title="Early access" %}
 Pulse is being turned on for organizations in stages. If you do not see the Monitor and Configure menus described below, see [Getting Pulse](#getting-pulse).
