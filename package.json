@@ -14,7 +14,7 @@
     "@docsearch/react": "^5.0.0",
     "@headlessui/react": "^2.2.10",
     "@markdoc/markdoc": "0.7.0",
-    "@markdoc/next.js": "0.6.1",
+    "@markdoc/next.js": "0.9.0",
     "@sentry/nextjs": "^11.0.0",
     "@sindresorhus/slugify": "^4.0.0",
     "@tailwindcss/postcss": "^4.3.2",
