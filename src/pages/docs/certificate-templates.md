@@ -37,6 +37,8 @@ Every class using this template prints the same signatures. If a program needs a
 
 The **Certificate Layout** dropdown chooses which layout positions the elements on the page. The template supplies the content and the layout decides where it goes, so the same logo and signatures can print in two very different designs depending on the layout selected.
 
+Certificates are generated dynamically when they are downloaded, so changing the layout on a template updates every certificate for classes that use that template, including classes learners already completed.
+
 {%figure src="/images/certificate-template-layout-and-notes.png" alt="Certificate Layout dropdown with the Class Details Template and Notes fields below it" /%}
 
 ## Class Details Template
@@ -81,4 +83,4 @@ A template does nothing until a class points at it. The certificate is selected 
 
 ## Working with Layouts
 
-If the design itself needs to change, that is the layout rather than the template. See [Creating Certificate Layouts](/docs/certificate-layouts) for building and editing layouts, including the layout JSON reference.
+If the design itself needs to change, that is the layout rather than the template. See [Creating Certificate Layouts](/docs/certificate-layouts) for building, previewing, and publishing layouts with the visual layout editor.
