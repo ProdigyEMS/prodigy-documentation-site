@@ -109,8 +109,6 @@ The **Preview** panel at the bottom of the page renders a real PDF using the sam
 - **Show section outlines:** Check this box (and pick an **Outline color**) to draw every section's boundary on the preview PDF so you can verify spacing and check for overlaps. Section outlines are never printed on real certificates.
 - **Refresh:** Click **Refresh** whenever the preview is marked outdated to render your latest canvas and background changes.
 
-{%figure src="/images/layout-preview.png" alt="Certificate layout preview with section boxes highlighted in color" /%}
-
 ## Saving, Publishing, and Editing Live Layouts
 
 The buttons in the top-right header control your layout's publish status—you do not need to contact Prodigy support to publish:
