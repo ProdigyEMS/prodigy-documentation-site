@@ -13,7 +13,13 @@ The visual layout editor is marked Beta in the platform. Published layouts are u
 
 ## Getting to Manage Layouts
 
-Open the **Classes** menu, choose **Certificates**, and you will land on the **Organization Certificates** page listing every certificate template your organization has built. **Manage Layouts** sits in the top right, next to **Create New Template**.
+Certificate layouts are managed at the **Organization** level, so make sure you are in **Organization View** (not a department view) before opening Certificates:
+
+1. In the top header bar next to the **Prodigy** logo, click your organization/department name to open the switcher.
+2. In the **left column** under **Select Organization**, click your organization's name. The badge in the top bar will show **Organization View – Admin**.
+3. Open the **Classes** menu and choose **Certificates**.
+
+You will land on the **Organization Certificates** page listing every certificate template your organization has built. **Manage Layouts** sits in the top right, next to **Create New Template**. (If you are an Organization Admin and open `https://frontend.prodigyems.com/org/certificate-layouts` directly, Prodigy automatically switches you into Organization View.)
 
 {%figure src="/images/organization-certificates.png" alt="Organization Certificates page with the Manage Layouts button" /%}
 
@@ -54,6 +60,8 @@ Click **Create your own background with AI** under the background uploader to op
 
 Not every AI tool returns the full resolution requested in the prompt—some free tiers output images around 1000 pixels wide, which are too small to upload. Make sure the final image is at least **3300 × 2550 pixels** before uploading.
 
+{%figure src="/images/certificate-layout-ai-background.png" alt="Create a background with AI modal showing download button, change description field, and generated AI prompt" /%}
+
 ### Layout Canvas
 
 The **Layout canvas** is a visual editor where each certificate element lives inside a positioned section box on the page:
@@ -61,6 +69,8 @@ The **Layout canvas** is a visual editor where each certificate element lives in
 - **Move and resize:** Drag any section box to move it on the page, and drag its square corner or edge handles to resize it.
 - **Show section names:** Toggle section name tags on or off so you can read the text underneath them.
 - **Add Section:** Click **Add Section** to place a new region on the page.
+
+{%figure src="/images/certificate-layout-canvas.png" alt="Visual Layout canvas editor showing positioned certificate sections with resize handles and the Certificate preview controls below" /%}
 
 Click a section to open the **Edit Section** editor, where you can configure its type, exact position, alignment, paint order, and content items:
 
@@ -73,6 +83,8 @@ Click a section to open the **Edit Section** editor, where you can configure its
 - **Content items:** Add **Text** items or **Label-value block** items (used for `classDetails` or `notes`), and drag to reorder them.
   - For **Text** items, enter plain text and click **Insert variable** to insert dynamic fields as tags. Configure **Font size (pt)**, **Font weight** (Normal or Bold), **Max lines**, **Line height**, **Vertical alignment**, **Text color**, and optional **Borders** (for example, a bottom border to underline a student name or draw a signature line).
   - For **Image** items (on Logo and signature sections), adjust **Max width** and **Max height** (as a percentage of the section, or by dragging the striped limit box in the section preview) and margins. Images keep their proportions and are never stretched past their own size.
+
+{%figure src="/images/certificate-layout-section-editor.png" alt="Edit Section modal showing content alignment controls, live section preview, and text content items" /%}
 
 {% callout title="Leave yourself margins" %}
 Keep at least 2 to 3 percent clear on all four sides so nothing is trimmed when a learner prints the certificate, and avoid overlapping sections unless you intend to layer them. Use the **Preview** panel with section outlines turned on to check both at a glance.
